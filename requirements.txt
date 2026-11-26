@@ -1,0 +1,5 @@
+Required items to run this code include:
+python
+numpy
+cupy-13x
+matplotlib
