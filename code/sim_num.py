@@ -1,7 +1,7 @@
 import numpy as np
 
 
-def run_simulation(sd, years, simulations): 
+def run_simulation(rate, sd, years, simulations): 
     rng = np.random.default_rng(27)
 
     returns = rng.normal(0, sd, size=(simulations, years))

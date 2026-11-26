@@ -1,6 +1,6 @@
 import cupy as cp
 
-def run_simulation_gpu(sd, years, simulations):
+def run_simulation_gpu(rate, sd, years, simulations):
     rng = cp.random.default_rng(27)
 
 

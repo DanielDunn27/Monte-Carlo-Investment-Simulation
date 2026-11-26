@@ -21,7 +21,7 @@ if type == "cpu":
     percentage_return = calculate_percentage_return(initial, final_value)
     print(f"Your percentage return is {percentage_return:,.4f}%")
 
-    results = sim_num.run_simulation(sd, years, simulations) + rate * 100
+    results = sim_num.run_simulation(rate, sd, years, simulations) + rate * 100
     print("The shape of the simulations is ", results.shape)
     #print("The percentage gain/loss for each year of each simulation is ", results)
 
@@ -58,7 +58,7 @@ if type == "cpu":
     plt.show()
 
 elif type == "gpu":
-    final_value = calculate_final(initial, rate, years)
+    final_value = calculate_final(rate,initial, rate, years)
     print(f"Your exact final output is ${final_value:,.2f}")
     
     profit = calculate_profit(initial, final_value)
