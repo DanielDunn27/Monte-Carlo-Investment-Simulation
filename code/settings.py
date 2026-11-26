@@ -1,0 +1,3 @@
+INITIAL = 1000
+RATE = 7
+YEARS = 10
