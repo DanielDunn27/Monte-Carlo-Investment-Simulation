@@ -36,11 +36,12 @@ x = summary["simulations"]
 
 
 #Creates the chart for GPU speedup
-plt.figure(figsize=(9, 5))
+plt.figure(figsize=(12, 6))
 
 plt.errorbar(x, summary["speedup_mean"], yerr=summary["speedup_std"], marker="o", color="orange", capsize=4, label="Average GPU Speedup")
 
 plt.xscale("log")
+plt.xticks([10, 100, 1000, 10000, 100000, 1000000, 2000000, 3000000, 4000000, 5000000, 6000000, 7000000, 8000000, 9000000, 10000000], ["10", "100", "1K", "10K", "100K", "1M", "2M", "3M", "4M", "5M", "6M", "7M", "8M", "9M", "10M"], rotation=45)
 plt.xlabel("Number of Simulations")
 plt.ylabel("Average Speedup (x)")
 plt.title(f"GPU Speedup ({gpu_name} vs {cpu_name})")
@@ -53,13 +54,14 @@ plt.savefig(charts_path / "research_speedup.png", dpi=300)
 
 #Creates the chart for CPU vs GPU execution time
 
-plt.figure(figsize=(9,5))
+plt.figure(figsize=(12,6))
 
 plt.errorbar(x, summary["cpu_time_mean"], yerr=summary["cpu_time_std"], marker="o", capsize=4, label="CPU")
 
 plt.errorbar(x, summary["gpu_time_mean"], yerr=summary["gpu_time_std"], marker="o", capsize=4, label="GPU")
 
 plt.xscale("log")
+plt.xticks([10, 100, 1000, 10000, 100000, 1000000, 2000000, 3000000, 4000000, 5000000, 6000000, 7000000, 8000000, 9000000, 10000000], ["10", "100", "1K", "10K", "100K", "1M", "2M", "3M", "4M", "5M", "6M", "7M", "8M", "9M", "10M"], rotation=45)
 plt.xlabel("Number of Simulations")
 plt.ylabel("Average Execution Time (seconds)")
 plt.title(f"CPU vs GPU Execution Time\n{cpu_name} vs {gpu_name}")
@@ -71,13 +73,14 @@ plt.savefig(charts_path / "research_execution_time.png", dpi=300)
 
 
 #Creates the chart for CPU vs GPU throughput
-plt.figure(figsize=(9,5))
+plt.figure(figsize=(12,6))
 
 plt.errorbar(x, summary["cpu_throughput_mean"] / 1_000_000, yerr=summary["cpu_throughput_std"] / 1_000_000, marker="o", capsize=4, label="CPU")
 
 plt.errorbar(x, summary["gpu_throughput_mean"] / 1_000_000, yerr=summary["gpu_throughput_std"] / 1_000_000, marker="o", capsize=4, label="GPU")
 
 plt.xscale("log")
+plt.xticks([10, 100, 1000, 10000, 100000, 1000000, 2000000, 3000000, 4000000, 5000000, 6000000, 7000000, 8000000, 9000000, 10000000], ["10", "100", "1K", "10K", "100K", "1M", "2M", "3M", "4M", "5M", "6M", "7M", "8M", "9M", "10M"], rotation=45)
 plt.xlabel("Number of Simulations")
 plt.ylabel("Average Throughput ( Millions of Simulations per Second)")
 plt.title(f"CPU vs GPU Throughput\n{cpu_name} vs {gpu_name}")
