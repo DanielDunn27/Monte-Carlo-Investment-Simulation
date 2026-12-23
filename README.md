@@ -2,3 +2,5 @@
 A Monte Carlo Simulation designed to test CPU and GPU speeds for simulation generation. Allows user to input starting amount, number of years, estimated standard deviation, estimated interest rate, amount of simulations to run, and whether to run it using a CPU or GPU. Creates a graph of results at the end.
 
 Allows users to run a group of simulations on the CPU and GPU one after another an calculates its time, speedup of GPU, and throughput, to compare the speed and efficiency boost that the GPU provides over the CPU for simulations and computing.
+
+Includes a benchmarking system that allows a number of user input trials to be ran along with the other user inputs to test the speedup, throughput, and execution times of the GPU ran simulations using CuPy and the CPU ran simulations using NumPy. The code prints out graphs using matplotlib to visually showcase this, and it creates a CSV file to show the data on a chart. The benchmarking takes into account initialization issues and performs warmup simulations before running the actual trial, and the simulation makes sure to synchronize the GPU before continuing the code to make sure that the benchmarks are accurate.
