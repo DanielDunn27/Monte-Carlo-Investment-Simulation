@@ -18,7 +18,7 @@ x = summary["simulations"]
 
 plt.figure(figsize=(9, 5))
 
-plt.errorbar(x, summary["speedup_mean"], yerr=summary["speedup_std"], marker="o", capsize=4, label="Average GPU Speedup")
+plt.errorbar(x, summary["speedup_mean"], yerr=summary["speedup_std"], marker="o", color="orange", capsize=4, label="Average GPU Speedup")
 
 plt.xscale("log")
 plt.xlabel("Number of Simulations")
