@@ -4,7 +4,7 @@ def run_simulation_gpu(rate, sd, years, simulations):
     rng = cp.random.default_rng(27)
 
 
-    results = rng.standard_normal(size=(simulations, years)) * sd
+    results = rng.standard_normal(size=(simulations, years)) * sd + rate
 
     return results
 
